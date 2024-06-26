@@ -1,16 +1,16 @@
 <project name="HelloWorldProject" default="dist" basedir=".">
-    <!-- ÉèÖÃÂ·¾¶ÊôÐÔ -->
+    <!-- è®¾ç½®è·¯å¾„å±žæ€§ -->
     <property name="build.dir" value="build"/>
     <property name="target.dir" value="target"/>
     <property name="target.zip" value="${target.dir}/target.zip"/>
 
-    <!-- ÇåÀí¹¹½¨Ä¿Â¼ -->
+    <!-- æ¸…ç†æž„å»ºç›®å½• -->
     <target name="clean">
         <delete dir="${build.dir}"/>
         <delete dir="${target.dir}"/>
     </target>
 
-    <!-- ±àÒëÔ´´úÂë -->
+    <!-- ç¼–è¯‘æºä»£ç  -->
     <target name="compile" depends="clean">
         <mkdir dir="${build.dir}"/>
         <javac srcdir="." destdir="${build.dir}">
@@ -18,15 +18,15 @@
         </javac>
     </target>
 
-    <!-- ´´½¨ZIP°ü -->
+    <!-- åˆ›å»ºZIPåŒ… -->
     <target name="dist" depends="compile">
         <mkdir dir="${target.dir}"/>
         <zip destfile="${target.zip}" basedir="${build.dir}"/>
         
-        <!-- ¼ÆËãMD5Ð£ÑéºÍ -->
+        <!-- è®¡ç®—MD5æ ¡éªŒå’Œ -->
         <checksum file="${target.zip}" algorithm="MD5" property="md5"/>
         
-        <!-- Êä³öMD5Ð£ÑéºÍµ½ÈÕÖ¾ -->
+        <!-- è¾“å‡ºMD5æ ¡éªŒå’Œåˆ°æ—¥å¿— -->
         <echo message="MD5 checksum: ${md5}"/>
     </target>
 </project>
