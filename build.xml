@@ -1,28 +1,34 @@
-<project name="HelloWorld" default="dist" basedir=".">
+<project name="HelloWorldProject" default="dist" basedir=".">
     <!-- 设置路径属性 -->
     <property name="build.dir" value="build"/>
-    <property name="target.zip" value="${build.dir}/target.zip"/>
+    <property name="target.dir" value="target"/>
+    <property name="target.zip" value="${target.dir}/target.zip"/>
 
     <!-- 清理构建目录 -->
     <target name="clean">
         <delete dir="${build.dir}"/>
+        <delete dir="${target.dir}"/>
     </target>
 
     <!-- 编译源代码 -->
     <target name="compile" depends="clean">
         <mkdir dir="${build.dir}"/>
-        <javac srcdir="." destdir="${build.dir}">
+        <javac srcdir="./src" destdir="${build.dir}">
             <include name="HelloWorld.java"/>
+            <classpath>
+                <!-- 如果需要依赖库，可以在这里设置 -->
+            </classpath>
         </javac>
     </target>
 
-        <!-- 创建ZIP包 -->
+    <!-- 创建ZIP包 -->
     <target name="dist" depends="compile">
+        <mkdir dir="${target.dir}"/>
         <zip destfile="${target.zip}">
             <fileset dir="${build.dir}">
                 <!-- 包含所有编译后的 .class 文件 -->
                 <include name="**/*.class"/>
             </fileset>
-        </zip>      
+        </zip>
     </target>
 </project>
