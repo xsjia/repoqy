@@ -20,11 +20,5 @@
     <target name="dist" depends="compile">
         <mkdir dir="${build.dir}"/>
         <zip destfile="${target.zip}" basedir="${build.dir}"/>
-        
-        <!-- 计算MD5校验和 -->
-        <checksum file="${target.zip}" algorithm="MD5" property="md5"/>
-        
-        <!-- 输出MD5校验和到日志 -->
-        <echo message="MD5 checksum: ${md5}"/>
     </target>
 </project>
