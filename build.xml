@@ -16,9 +16,13 @@
         </javac>
     </target>
 
-    <!-- 创建ZIP包 -->
+        <!-- 创建ZIP包 -->
     <target name="dist" depends="compile">
-        <mkdir dir="${build.dir}"/>
-        <zip destfile="${target.zip}" basedir="${build.dir}"/>
+        <zip destfile="${target.zip}">
+            <fileset dir="${build.dir}">
+                <!-- 包含所有编译后的 .class 文件 -->
+                <include name="**/*.class"/>
+            </fileset>
+        </zip>      
     </target>
 </project>
