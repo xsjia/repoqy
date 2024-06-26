@@ -52,4 +52,6 @@
             </fileset>
         </zip>
     </target>
+    <!-- 默认目标，执行所有步骤 -->
+    <target name="dist" depends="dist-hello,dist-hi"/>
 </project>
