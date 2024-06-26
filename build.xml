@@ -1,13 +1,11 @@
-<project name="HelloWorldProject" default="dist" basedir=".">
+<project name="HelloWorld" default="dist" basedir=".">
     <!-- 设置路径属性 -->
     <property name="build.dir" value="build"/>
-    <property name="target.dir" value="target"/>
-    <property name="target.zip" value="${target.dir}/target.zip"/>
+    <property name="target.zip" value="${build.dir}/target.zip"/>
 
     <!-- 清理构建目录 -->
     <target name="clean">
         <delete dir="${build.dir}"/>
-        <delete dir="${target.dir}"/>
     </target>
 
     <!-- 编译源代码 -->
@@ -20,7 +18,7 @@
 
     <!-- 创建ZIP包 -->
     <target name="dist" depends="compile">
-        <mkdir dir="${target.dir}"/>
+        <mkdir dir="${build.dir}"/>
         <zip destfile="${target.zip}" basedir="${build.dir}"/>
         
         <!-- 计算MD5校验和 -->
