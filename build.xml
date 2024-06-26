@@ -2,7 +2,8 @@
     <!-- 设置路径属性 -->
     <property name="build.dir" value="build"/>
     <property name="target.dir" value="target"/>
-    <property name="target.zip" value="${target.dir}/target.zip"/>
+    <property name="target1.zip" value="${target.dir}/target1.zip"/>
+    <property name="target2.zip" value="${target.dir}/target2.zip"/>
 
     <!-- 清理构建目录 -->
     <target name="clean">
@@ -10,8 +11,8 @@
         <delete dir="${target.dir}"/>
     </target>
 
-    <!-- 编译源代码 -->
-    <target name="compile" depends="clean">
+    <!-- 编译 HelloWorld.java -->
+    <target name="compile-hello" depends="clean">
         <mkdir dir="${build.dir}"/>
         <javac srcdir="./src" destdir="${build.dir}">
             <include name="HelloWorld.java"/>
@@ -21,13 +22,33 @@
         </javac>
     </target>
 
-    <!-- 创建ZIP包 -->
-    <target name="dist" depends="compile">
+    <!-- 编译 HiWorld.java -->
+    <target name="compile-hi" depends="clean">
+        <mkdir dir="${build.dir}"/>
+        <javac srcdir="./src" destdir="${build.dir}">
+            <include name="HiWorld.java"/>
+            <classpath>
+                <!-- 如果需要依赖库，可以在这里设置 -->
+            </classpath>
+        </javac>
+    </target>
+
+    <!-- 创建 HelloWorld 的 ZIP 包 -->
+    <target name="dist-hello" depends="compile-hello">
         <mkdir dir="${target.dir}"/>
-        <zip destfile="${target.zip}">
+        <zip destfile="${target1.zip}">
             <fileset dir="${build.dir}">
-                <!-- 包含所有编译后的 .class 文件 -->
-                <include name="**/*.class"/>
+                <include name="HelloWorld.class"/>
+            </fileset>
+        </zip>
+    </target>
+
+    <!-- 创建 HiWorld 的 ZIP 包 -->
+    <target name="dist-hi" depends="compile-hi">
+        <mkdir dir="${target.dir}"/>
+        <zip destfile="${target2.zip}">
+            <fileset dir="${build.dir}">
+                <include name="HiWorld.class"/>
             </fileset>
         </zip>
     </target>
