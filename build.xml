@@ -1,21 +1,32 @@
-<!-- build.xml -->
-<project name="HelloWorld" default="run" basedir=".">
-    <property name="src.dir" value="src"/>
+<project name="HelloWorldProject" default="dist" basedir=".">
+    <!-- 设置路径属性 -->
     <property name="build.dir" value="build"/>
-    <property name="classes.dir" value="${build.dir}/classes"/>
-    
+    <property name="target.dir" value="target"/>
+    <property name="target.zip" value="${target.dir}/target.zip"/>
+
+    <!-- 清理构建目录 -->
     <target name="clean">
         <delete dir="${build.dir}"/>
+        <delete dir="${target.dir}"/>
     </target>
-    
-    <target name="compile">
-        <mkdir dir="${classes.dir}"/>
-        <javac srcdir="${src.dir}" destdir="${classes.dir}"/>
+
+    <!-- 编译源代码 -->
+    <target name="compile" depends="clean">
+        <mkdir dir="${build.dir}"/>
+        <javac srcdir="." destdir="${build.dir}">
+            <include name="HelloWorld.java"/>
+        </javac>
     </target>
-    
-    <target name="run" depends="compile">
-        <java classname="HelloWorld" classpath="${classes.dir}">
-            <classpath refid="classpath"/>
-        </java>
+
+    <!-- 创建ZIP包 -->
+    <target name="dist" depends="compile">
+        <mkdir dir="${target.dir}"/>
+        <zip destfile="${target.zip}" basedir="${build.dir}"/>
+        
+        <!-- 计算MD5校验和 -->
+        <checksum file="${target.zip}" algorithm="MD5" property="md5"/>
+        
+        <!-- 输出MD5校验和到日志 -->
+        <echo message="MD5 checksum: ${md5}"/>
     </target>
 </project>
